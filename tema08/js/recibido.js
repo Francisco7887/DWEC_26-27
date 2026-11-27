@@ -1,5 +1,5 @@
 /*
-  Tarea 8 · DWEC · [Tu nombre y apellidos]
+  Tarea 8 · DWEC · Francisco Fernández Ortega
   recibido.html: lee lo que ha llegado por GET y lo pinta en la tabla.
   En una web real esto lo haría el servidor; aquí lo hacemos en el navegador para verlo.
 */
@@ -14,7 +14,35 @@ console.log("Ha llegado:", location.search);
 const parametros = new URLSearchParams(location.search);
 console.log("nombre =", parametros.get("nombre"));
 
-// TODO: escribe location.search en #consulta (o «(nada)» si está vacío).
-// TODO: recorre los parámetros con for (const [campo, valor] of parametros) y añade a #datos una fila <tr>
-//       por par: un <th> con el campo y un <td> con el valor (textContent: son datos de fuera, nada de innerHTML).
-// TODO: si no ha llegado ningún dato, muestra un aviso en la página.
+const consulta = document.querySelector("#consulta");
+
+if (location.search === "") {
+  consulta.textContent = "(nada)";
+} else {
+  consulta.textContent = location.search;
+}
+
+const datos = document.querySelector("#datos");
+
+
+for (const [campo, valor] of parametros) {
+  const fila = document.createElement("tr");
+
+  const nombre = document.createElement("th");
+  nombre.textContent = campo;
+
+  const contenido = document.createElement("td");
+  contenido.textContent = valor;
+
+  fila.appendChild(nombre);
+  fila.appendChild(contenido);
+
+  datos.appendChild(fila);
+}
+
+
+if (parametros.size === 0) {
+  const aviso = document.createElement("p");
+  aviso.textContent = "No se han recibido datos.";
+  document.querySelector(".card-body").appendChild(aviso);
+}
