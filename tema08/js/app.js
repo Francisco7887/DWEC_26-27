@@ -157,10 +157,27 @@ function comprobarCorreos() {
 document.querySelector("#email").addEventListener("input", comprobarCorreos);
 document.querySelector("#email2").addEventListener("input", comprobarCorreos);
 
-// TODO: que el error desaparezca en cuanto se corrige: a cada campo, un "input" que llame a quitarError()
-//       si campo.checkValidity() ya es true.
+const campos = form.querySelectorAll("input, select, textarea");
 
-// TODO: con el evento "reset" del formulario, quita los errores y vuelve a poner el contador a 0 y el nivel a 5.
+campos.forEach((campo) => {
+  campo.addEventListener("input", () => {
+    if (campo.checkValidity()) {
+      quitarError(campo);
+    }
+  });
+});
+
+form.addEventListener("reset", () => {
+  const campos = form.querySelectorAll("input, select, textarea");
+
+  campos.forEach((campo) => {
+    campo.setCustomValidity("");
+    quitarError(campo);
+  });
+
+  contador.textContent = "0";
+  valorNivel.textContent = "5";
+});
 
 
 // ============================================================
