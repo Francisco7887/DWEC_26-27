@@ -143,9 +143,19 @@ nivel.addEventListener("input", () => {
   valorNivel.textContent = nivel.value;
 });
 
-// TODO: comprobarCorreos(): si #email2 no está vacío y no coincide con #email, ponle un error propio con
-//       setCustomValidity("Los dos correos no coinciden."); si coincide, quítaselo con setCustomValidity("").
-//       Llámala en el evento "input" de los dos correos y también al empezar la validación del submit.
+function comprobarCorreos() {
+  const email = document.querySelector("#email");
+  const email2 = document.querySelector("#email2");
+
+  if (email2.value !== "" && email2.value !== email.value) {
+    email2.setCustomValidity("Los dos correos no coinciden.");
+  } else {
+    email2.setCustomValidity("");
+  }
+}
+
+document.querySelector("#email").addEventListener("input", comprobarCorreos);
+document.querySelector("#email2").addEventListener("input", comprobarCorreos);
 
 // TODO: que el error desaparezca en cuanto se corrige: a cada campo, un "input" que llame a quitarError()
 //       si campo.checkValidity() ya es true.
