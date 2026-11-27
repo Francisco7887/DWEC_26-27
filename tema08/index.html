@@ -67,13 +67,13 @@
 
                 <div class="mb-3">
                   <label for="email" class="form-label">Correo electrónico *</label>
-                  <input type="email" id="email" name="email" class="form-control" autocomplete="email">
+                  <input type="email" id="email" name="email" class="form-control" autocomplete="email" required>
                   <div class="invalid-feedback"></div>
                 </div>
 
                 <div class="mb-3">
                   <label for="email2" class="form-label">Repite el correo *</label>
-                  <input type="email" id="email2" class="form-control">
+                  <input type="email" id="email2" class="form-control" required>
                   <div class="invalid-feedback"></div>
                 </div>
 
@@ -150,15 +150,43 @@
                 </div>
               </fieldset>
 
-              <!-- TODO: los botones «Enviar inscripción» (submit) y «Borrar» (reset). -->
+
+              <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">
+                  <i class="bi bi-send"></i> Enviar inscripción
+                </button>
+
+                <button type="reset" class="btn btn-outline-secondary">
+                  <i class="bi bi-eraser"></i> Borrar
+                </button>
+              </div>
 
             </form>
           </div>
         </section>
       </div>
 
-      <!-- TODO (ejercicio 6): una tarjeta «Resumen antes de enviar» con el botón #verResumen,
-                                el párrafo #avisoResumen y la lista #resumen. -->
+    
+      <div class="col-12 col-lg-5">
+        <section class="card shadow-sm">
+          <div class="card-header">
+            Resumen antes de enviar
+          </div>
+
+          <div class="card-body">
+            <p id="avisoResumen" class="text-body-secondary">
+              Pulsa el botón para ver los datos de tu inscripción.
+            </p>
+
+            <button type="button" id="verResumen" class="btn btn-primary mb-3">
+              Ver resumen
+            </button>
+
+            <ul id="resumen" class="list-group">
+            </ul>
+          </div>
+        </section>
+      </div>
 
     </div>
   </main>
