@@ -189,3 +189,24 @@ form.addEventListener("reset", () => {
 //       · recórrelo con for (const [campo, valor] of datos) y pinta un <li class="list-group-item"> por par
 //         en #resumen (createElement y textContent; si el valor está vacío, «(vacío)»);
 //       · escribe en #avisoResumen cuántos datos hay y por qué falta «Repite el correo».
+const botonResumen = document.querySelector("#verResumen");
+const listaResumen = document.querySelector("#resumen");
+const avisoResumen = document.querySelector("#avisoResumen");
+
+botonResumen.addEventListener("click", () => {
+  const datos = new FormData(form);
+
+  listaResumen.textContent = "";
+
+  for (const [campo, valor] of datos) {
+    const elemento = document.createElement("li");
+    elemento.classList.add("list-group-item");
+
+    elemento.textContent = campo + ": " + (valor === "" ? "(vacío)" : valor);
+
+    listaResumen.appendChild(elemento);
+  }
+
+  avisoResumen.textContent = datos.size +
+    " datos recogidos. Repite el correo no aparece porque no tiene atributo name.";
+});
