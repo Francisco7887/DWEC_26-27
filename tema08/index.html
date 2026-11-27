@@ -79,13 +79,14 @@
 
                 <div class="mb-3">
                   <label for="telefono" class="form-label">Teléfono</label>
-                  <input type="tel" id="telefono" name="telefono" class="form-control" autocomplete="tel">
+                  <input type="tel" id="telefono" name="telefono" class="form-control" autocomplete="tel" pattern="0-9]{9}" title="Introduce un telefono de 9 cifras">
                   <div class="invalid-feedback"></div>
                 </div>
 
                 <div class="mb-3">
                   <label for="nacimiento" class="form-label">Fecha de nacimiento *</label>
-                  <input type="date" id="nacimiento" name="nacimiento" class="form-control" autocomplete="bday">
+                  <input type="date" id="nacimiento" name="nacimiento" class="form-control" autocomplete="bday" required 
+                    min="1940-01-01" max="2010-12-31" title="La fecha debe estar entre 1940 y 2010.">
                   <div class="invalid-feedback"></div>
                 </div>
 
