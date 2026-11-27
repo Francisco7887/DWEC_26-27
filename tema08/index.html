@@ -96,7 +96,7 @@
                 <legend class="fs-5 border-bottom pb-1">Tu inscripción</legend>
                 <div class="mb-3">
                   <label for="modalidad" class="form-label">Modalidad *</label>
-                  <select id="modalidad" name="modalidad" class="form-select">
+                  <select id="modalidad" name="modalidad" class="form-select" required>
                     <option value="">Selecciona una modalidad</option>
                     <option value="presencial">Presencial</option>
                     <option value="online">Online</option>
@@ -108,17 +108,17 @@
                   <label class="form-label">Taller de la tarde *</label>
 
                   <div class="form-check">
-                    <input type="radio" id="taller1" name="taller" value="html" class="form-check-input">
+                    <input type="radio" id="taller1" name="taller" value="html" class="form-check-input" required>
                     <label for="taller1" class="form-check-label">HTML accesible</label>
                   </div>
 
                   <div class="form-check">
-                    <input type="radio" id="taller2" name="taller" value="javascript" class="form-check-input">
+                    <input type="radio" id="taller2" name="taller" value="javascript" class="form-check-input" required>
                     <label for="taller2" class="form-check-label">JavaScript moderno</label>
                   </div>
 
                   <div class="form-check">
-                    <input type="radio" id="taller3" name="taller" value="bootstrap" class="form-check-input">
+                    <input type="radio" id="taller3" name="taller" value="bootstrap" class="form-check-input" required>
                     <label for="taller3" class="form-check-label">Bootstrap a fondo</label>
                   </div>
 
@@ -142,7 +142,7 @@
 
                 <div class="mb-3">
                   <div class="form-check">
-                    <input type="checkbox" id="condiciones" name="condiciones" value="si" class="form-check-input">
+                    <input type="checkbox" id="condiciones" name="condiciones" value="si" class="form-check-input" required>
                     <label for="condiciones" class="form-check-label">
                       Acepto las condiciones *
                     </label>
