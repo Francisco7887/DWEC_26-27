@@ -91,7 +91,6 @@ document.querySelector("#limpiar1").addEventListener("click", () => {
   console.log("Botón de una vez reactivado")
 });
 
-// TODO: que #limpiar1 llame a limpiarRegistro1() al pulsarlo.
 document.querySelector("#limpiar1").addEventListener("click", () => {
   limpiarRegistro1();
 });
