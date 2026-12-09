@@ -1,5 +1,5 @@
 /*
-  Tarea 9 · DWEC · [Tu nombre y apellidos]
+  Tarea 9 · DWEC · Francisco Fernández Ortega
   Laboratorio de eventos.
 
   Cómo usar esta plantilla:
@@ -40,11 +40,28 @@ function formaAtributo() {
   anotar1("atributo onclick", "mezcla HTML y JavaScript; solo se ve en código antiguo");
 }
 
-// TODO: forma 2. Selecciona #btnPropiedad y asígnale DOS veces la propiedad onclick, cada vez con una flecha
-//       que llame a anotar1() con un texto distinto: «primer manejador» y «segundo manejador».
-//       Pulsa el botón: ¿cuántas líneas salen? ¿Por qué?
 
-// TODO: forma 3. Lo mismo con #btnListener, pero con addEventListener("click", ...) dos veces.
+const btnPropiedad = document.querySelector("#btnPropiedad");
+
+btnPropiedad.onclick = () => {
+  anotar1("Propiedad onclick", "primer manejador");
+}
+btnPropiedad.onclick = () => {
+  anotar1("Propiedad onclick", "segundo manejador");
+}
+//sale 1 linea, el segundo manejador porque con el onclick se "come" el primero.
+
+
+const btnListener = document.querySelector("#btnListener");
+
+btnListener.addEventListener("click", () => {
+  anotar1 ("addEventListener", "primer manejador");
+});
+
+btnListener.addEventListener("click", () => {
+  anotar1 ("addEventListener", "segundo manejador");
+});
+//aqui salen 2 lineas porque con el addEventListener se ejecutan las 2.
 
 // TODO: #btnUnaVez, con addEventListener y { once: true } como tercer parámetro. Al pulsarlo, anota una línea
 //       y cambia el texto del botón por «Ya no responde» con e.currentTarget.
