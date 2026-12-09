@@ -65,18 +65,31 @@ btnListener.addEventListener("click", () => {
 
 const btnUnaVez = document.querySelector("#btnUnaVez");
 
-btnUnaVez.addEventListener("click", (e) => {
-  anotar1("addEventListener once", "este botón solo funciona una vez");
-  e.currentTarget.textContent = "Ya no responde";
+function activarBotonUnaVez(){
+  btnUnaVez.addEventListener("click", (e) => {
+    anotar1("addEventListener once", "este botón solo funciona una vez");
+    e.currentTarget.textContent = "Ya no responde";
 
-  console.log("e.target:", e.target);
-  console.log("e.currentTarget:", e.currentTarget);
-}, { once: true });
+    console.log("e.target:", e.target);
+    console.log("e.currentTarget:", e.currentTarget);
+  }, { once: true });
+}
+activarBotonUnaVez();
 
 // Ya está hecha: vacía el registro (también la usa el atajo del ejercicio 2)
 function limpiarRegistro1() {
   registro1.textContent = "";
 }
+
+document.querySelector("#limpiar1").addEventListener("click", () => {
+  limpiarRegistro1();
+
+  btnUnaVez.textContent = "Solo una vez";
+
+  activarBotonUnaVez();
+
+  console.log("Botón de una vez reactivado")
+});
 
 // TODO: que #limpiar1 llame a limpiarRegistro1() al pulsarlo.
 document.querySelector("#limpiar1").addEventListener("click", () => {
