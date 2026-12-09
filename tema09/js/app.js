@@ -63,9 +63,15 @@ btnListener.addEventListener("click", () => {
 });
 //aqui salen 2 lineas porque con el addEventListener se ejecutan las 2.
 
-// TODO: #btnUnaVez, con addEventListener y { once: true } como tercer parámetro. Al pulsarlo, anota una línea
-//       y cambia el texto del botón por «Ya no responde» con e.currentTarget.
-//       ¿Por qué e.currentTarget y no e.target? Pulsa justo en el icono y mira los dos en la consola.
+const btnUnaVez = document.querySelector("#btnUnaVez");
+
+btnUnaVez.addEventListener("clcik", (e) => {
+  anotar1("addEventListener once", "este botón solo funciona una vez");
+  e.currentTarget.textContent = "Ya no responde";
+
+  console.log("e.target:", e.target);
+  console.log("e.currentTrget:", e.currentTarget);
+}, { once: true });
 
 // Ya está hecha: vacía el registro (también la usa el atajo del ejercicio 2)
 function limpiarRegistro1() {
