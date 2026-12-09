@@ -79,6 +79,9 @@ function limpiarRegistro1() {
 }
 
 // TODO: que #limpiar1 llame a limpiarRegistro1() al pulsarlo.
+document.querySelector("#limpiar1").addEventListener("click", () => {
+  limpiarRegistro1();
+});
 
 
 // ============================================================
