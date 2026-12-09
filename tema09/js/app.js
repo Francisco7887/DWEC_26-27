@@ -65,12 +65,12 @@ btnListener.addEventListener("click", () => {
 
 const btnUnaVez = document.querySelector("#btnUnaVez");
 
-btnUnaVez.addEventListener("clcik", (e) => {
+btnUnaVez.addEventListener("click", (e) => {
   anotar1("addEventListener once", "este botón solo funciona una vez");
   e.currentTarget.textContent = "Ya no responde";
 
   console.log("e.target:", e.target);
-  console.log("e.currentTrget:", e.currentTarget);
+  console.log("e.currentTarget:", e.currentTarget);
 }, { once: true });
 
 // Ya está hecha: vacía el registro (también la usa el atajo del ejercicio 2)
