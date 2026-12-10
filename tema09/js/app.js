@@ -137,9 +137,24 @@ soloCifras.addEventListener("keydown", (e) => {
   }
 });
 
-// TODO: el atajo. keydown en document: si e.key es "Escape", limpia los registros de los ejercicios 1 y 3,
-//       la casilla #teclas y las etiquetas #tecla y #codigo (vuelven a «–»).
 
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    limpiarRegistro1();
+
+    registro3.textContent = "";
+
+    teclas.value = "";
+    tecla.textContent = "–";
+    codigo.textContent = "–";
+
+    marcar(document.querySelector("#mayus"), false);
+    marcar(document.querySelector("#ctrl"), false);
+    marcar(document.querySelector("#alt"), false);
+
+    console.log("Ejercicio 2: registros limpiados con Escape");
+  }
+});
 
 // ============================================================
 // Ejercicio 3 · Captura y burbujeo
