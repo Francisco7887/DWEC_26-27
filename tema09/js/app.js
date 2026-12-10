@@ -110,8 +110,6 @@ function marcar(etiqueta, pulsada) {
   etiqueta.classList.toggle("text-bg-light", !pulsada);
 }
 
-// TODO: keydown en #teclas: escribe e.key en #tecla y e.code en #codigo, y marca #mayus, #ctrl y #alt con
-//       marcar() según e.shiftKey, e.ctrlKey y e.altKey. Rastro en la consola con los dos valores.
 teclas.addEventListener("keydown", (e) => {
   tecla.textContent = e.key;
   codigo.textContent = e.code;
@@ -124,10 +122,6 @@ teclas.addEventListener("keydown", (e) => {
   console.log("e.code:", e.code);
 });
 
-// TODO: keydown en #soloCifras. Si la tecla es un carácter (e.key.length === 1), no es una cifra y no se está
-//       pulsando Ctrl (e.ctrlKey), cancélala con e.preventDefault() y explica en #aviso2 qué ha pasado,
-//       por ejemplo: «a» no es una cifra: no se escribe. Si no, vacía #aviso2.
-//       Las teclas especiales (Backspace, Tab, las flechas) tienen nombres largos: así siguen funcionando.
 const soloCifras = document.querySelector("#soloCifras");
 const aviso2 = document.querySelector("#aviso2");
 
