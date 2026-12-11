@@ -402,9 +402,6 @@ function mostrarPreferencias() {
   console.log("Ejercicio 6: preferencias mostradas");
 }
 
-// TODO: submit de #formPrefs: cancela el envío. Si #nombre6 está vacío (trim), "is-invalid" y no sigas.
-//       Si no, guarda las cookies "nombre" y "tema" (el valor del radio marcado: [name='tema']:checked)
-//       y llama a mostrarPreferencias().
 formPrefs.addEventListener("submit", (e) => {
   e.preventDefault();
 
@@ -429,7 +426,6 @@ formPrefs.addEventListener("submit", (e) => {
   console.log("Ejercicio 6: preferencias guardadas");
 });
 
-// TODO: clic en #borrarPrefs: borra las dos cookies, vacía el formulario con reset() y llama a mostrarPreferencias().
 document.querySelector("#borrarPrefs").addEventListener("click", () => {
   borrarCookie("nombre");
   borrarCookie("tema");
