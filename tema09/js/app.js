@@ -405,8 +405,42 @@ function mostrarPreferencias() {
 // TODO: submit de #formPrefs: cancela el envío. Si #nombre6 está vacío (trim), "is-invalid" y no sigas.
 //       Si no, guarda las cookies "nombre" y "tema" (el valor del radio marcado: [name='tema']:checked)
 //       y llama a mostrarPreferencias().
+formPrefs.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  if (nombre6.value.trim() === ""){
+    nombre6.classList.add("is-invalid");
+
+    console.log("Ejercicio 6: debes escribir tu nombre");
+
+    return;
+  }
+
+  nombre6.classList.remove("is-invalid");
+
+  guardarCookie("nombre", nombre6.value.trim());
+
+  const tema = document.querySelector("[name='tema']:checked").value;
+
+  guardarCookie("tema", tema);
+
+  mostrarPreferencias();
+
+  console.log("Ejercicio 6: preferencias guardadas");
+});
 
 // TODO: clic en #borrarPrefs: borra las dos cookies, vacía el formulario con reset() y llama a mostrarPreferencias().
+document.querySelector("#borrarPrefs").addEventListener("click", () => {
+  borrarCookie("nombre");
+  borrarCookie("tema");
 
+  formPrefs.reset();
+
+  nombre6.classList.remove("is-invalid");
+
+  mostrarPreferencias();
+
+  console.log("Ejercicio 6: cookies borradas");
+})
 // Al cargar la página: lo que haya guardado de la otra vez
 mostrarPreferencias();
