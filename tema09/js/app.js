@@ -240,10 +240,28 @@ function crearIdea(texto) {
   console.log("Ejercicio 4: idea añadida: ", texto);
 }
 
-// TODO: submit de #formIdea: cancela el envío. Si #idea está vacía (trim), márcala con "is-invalid" (el aviso ya
-//       está en el HTML) y no sigas. Si no, quítale "is-invalid", llama a crearIdea(), vacía el formulario con
-//       e.target.reset() y llama a actualizarTotal().
-//       Y al escribir en #idea (evento input), quítale "is-invalid".
+document.querySelector("#formIdea").addEventListener("submit", (e) =>{
+  e.preventDefault();
+
+  if (idea.value.trim() === ""){
+    idea.classList.add("is-invalid");
+
+    console.log ("Ejercicio 4: no se puede añadir una idea vacía");
+    return;
+  }
+  idea.classList.remove("is-invalid");
+
+  crearIdea(idea.value-trim());
+
+  e.target.removeEventListener();
+
+  actualizarTotal();
+});
+
+//quitar error
+idea.addEventListener("input", () => {
+  idea.classList.remove("is-invalid");
+});
 
 // TODO: la delegación. UN solo manejador de click en #ideas, no uno en cada <li>:
 //       · const li = e.target.closest("li"); si es null, no hagas nada;
