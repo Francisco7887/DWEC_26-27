@@ -312,16 +312,16 @@ document.querySelector("#comprobador").addEventListener("input", (e) => {
     return;
   }
 
-  document.querySelector("#patron").textContent = string(expresion);
+  document.querySelector("#patron").textContent = String(expresion);
 
   if (campo.value.trim() === ""){
     campo.classList.remove("is-valid");
-    campo-classList.remove("is-invalid");
+    campo.classList.remove("is-invalid");
 
     return;
   }
 
-  const correo = expresion.test(campo.value.trim());
+  const correcto = expresion.test(campo.value.trim());
 
   campo.classList.toggle("is-valid", correcto);
   campo.classList.toggle("is-invalid", !correcto);
@@ -329,12 +329,22 @@ document.querySelector("#comprobador").addEventListener("input", (e) => {
   console.log("Ejercicio 5: ", campo.id, campo.value, correcto ? "Correcto" : "Incorrecto");
 });
 
-// TODO: clic en #ocultar, con la expresión /[6789][0-9]{8}/g (la g: todas las coincidencias, no solo la primera):
-//       · match() sobre el texto de #texto5 para contar los teléfonos (ojo: devuelve null si no hay ninguno);
-//       · replace() para cambiarlos por "*********" y escribir el resultado en #resultado5;
-//       · el total en #aviso5: «Teléfonos ocultados: 3.».
-//       Después prueba a quitar la g: ¿qué cambia?
+document.querySelector("#ocultar").addEventListener("click", ()=>{
+const texto = document.querySelector("#texto5").value;
+const expresion = /[6789][0-9]{8}/g;
 
+const telefonos = texto.match(expresion);
+
+const total = telefonos ? telefonos.length : 0;
+
+const resultado = texto.replace(expresion, "*********");
+
+document.querySelector("#resultado5").textContent = resultado;
+
+document.querySelector("#aviso5").textContent = `Telefonos ocultados: ${total}.`;
+
+console.log("Ejercicio 5: Telefonos ocultados: ", total);
+});
 
 // ============================================================
 // Ejercicio 6 · Preferencias en cookies
