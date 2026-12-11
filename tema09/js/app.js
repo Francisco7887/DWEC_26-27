@@ -386,8 +386,8 @@ function mostrarPreferencias() {
 
   aplicarTema(tema);
 
-  document.querySelector("#temaClaro").cheked = tema === "claro";
-  document.querySelector("#temaOscuro").cheked = tema === "oscuro";
+  document.querySelector("#temaClaro").checked = tema === "claro";
+  document.querySelector("#temaOscuro").checked = tema === "oscuro";
 
   nombre6.value = nombre || "";
 
@@ -437,6 +437,6 @@ document.querySelector("#borrarPrefs").addEventListener("click", () => {
   mostrarPreferencias();
 
   console.log("Ejercicio 6: cookies borradas");
-})
+});
 // Al cargar la página: lo que haya guardado de la otra vez
 mostrarPreferencias();
