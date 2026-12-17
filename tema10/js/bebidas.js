@@ -109,12 +109,12 @@ export function conNata(bebida) {
 }
 
 export function conCaramelo(bebida) {
-    return {
-        nombre: `${bebida.nombre} con caramelo`,
-        precio() {
-            return bebida.precio() + 0.3;
-        }
-    };
+  return {
+    nombre: `${bebida.nombre} con caramelo`,
+    precio() {
+      return bebida.precio() + 0.3;
+    }
+  };
 }
 
 
