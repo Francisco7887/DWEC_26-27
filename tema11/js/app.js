@@ -59,10 +59,6 @@ $(function () {
   // ----------------------------------------------------------
   // Bloque 2 · Eventos  (ejercicio 2)
   // ----------------------------------------------------------
-  // TODO: un solo on("click") para los tres botones .tamano:
-  //   - a #lista se le quitan "small fs-5" y se le pone la clase del botón: $(this).data("clase")
-  //   - el botón pulsado, active; sus hermanos, sin active: .siblings()
-  //   - un console.log con el texto del botón
   $(".tamano").on("click", function (){
     $("#lista").removeClass("small fs-5").addClass($(this).data("clase"));
     $(this).addClass("active").siblings().removeClass("active");
@@ -71,11 +67,14 @@ $(function () {
   });
 
 
-  // TODO: on("input") en #buscar:
-  //   - el texto con $(this).val(), sin espacios y en minúsculas
-  //   - recorre los .aviso con .each() y muestra u oculta cada uno con .toggle(true/false),
-  //     según si su .text() incluye el texto buscado
+  $("#buscar").on("input", function (){
+    const texto = $(this).val().trim().toLowerCase();
 
+    $(".aviso").each(function (){
+      const contenido = $(this).text().toLowerCase();
+      $(this).toggle(contenido.includes(texto));
+    });
+  });
 
   // ----------------------------------------------------------
   // Bloque 3 · Formulario  (ejercicio 3)
