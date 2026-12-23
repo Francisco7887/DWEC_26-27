@@ -79,11 +79,11 @@ $(function () {
   // ----------------------------------------------------------
   // Bloque 3 · Formulario  (ejercicio 3)
   // ----------------------------------------------------------
-  // TODO: #abrirNuevo abre y cierra #panelNuevo con .slideToggle()
+
   $("#abrirNuevo").on("click", function (){
     $("#abrirNuevo").slideToggle();
   });
-  // TODO: al escribir en #tituloAviso, se le quita is-invalid
+
   $("#tituloAviso").on("input", function () {
     $(this).removeClass("is-invalid");
   });
@@ -94,7 +94,10 @@ $(function () {
   //   - avisos.unshift(aviso), $("#lista").prepend(crearAviso(aviso)) y actualizarContador()
   //   - this.reset() (this es el formulario) y cierra el panel con .slideUp()
   //   - un console.log con el aviso publicado
-
+  $("#formAviso").on("submit", function (){
+    e.preventDefault();
+    
+  });
 
   // ----------------------------------------------------------
   // Bloque 4 · Preguntas frecuentes  (ejercicio 4)
