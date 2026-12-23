@@ -80,9 +80,13 @@ $(function () {
   // Bloque 3 · Formulario  (ejercicio 3)
   // ----------------------------------------------------------
   // TODO: #abrirNuevo abre y cierra #panelNuevo con .slideToggle()
-
+  $("#abrirNuevo").on("click", function (){
+    $("#abrirNuevo").slideToggle();
+  });
   // TODO: al escribir en #tituloAviso, se le quita is-invalid
-
+  $("#tituloAviso").on("input", function () {
+    $(this).removeClass("is-invalid");
+  });
   // TODO: on("submit") en #formAviso, como en vanilla.js:
   //   - e.preventDefault()
   //   - el título con .val().trim(); is-invalid con .toggleClass(…, titulo === ""); si está vacío, return
