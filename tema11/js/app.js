@@ -39,7 +39,7 @@ function pintarAvisos() {
 function actualizarContador() {
   const total = $(".aviso").length;
   $("#total").text(total);
-  $("#sinAvisos").toggleClass("d-none, total > 0");
+  $("#sinAvisos").toggleClass("d-none", total > 0);
 }
 
 function marcarTodosLeidos() {
@@ -88,7 +88,7 @@ $(function () {
     $(this).removeClass("is-invalid");
   });
 
-  $("#formAviso").on("submit", function (){
+  $("#formAviso").on("submit", function (e){
     e.preventDefault();
 
     const titulo = $("#tituloAviso").val().trim();
@@ -111,7 +111,7 @@ $(function () {
     $("#lista").prepend(crearAviso(aviso));
     actualizarContador();
     
-    this.rest();
+    this.reset();
 
     $("#panelNuevo").slideUp();
 
@@ -125,14 +125,14 @@ $(function () {
   $(".pregunta").on("click", function (){
     const abierta = $(this).attr("aria-expanded") === "true";
 
-    $(".pregunta"),attr("aria-expanded", "false");
+    $(".pregunta").attr("aria-expanded", "false");
     $(".pregunta").find(".signo").text("+");
 
     $(".respuesta").slideUp();
 
     if(!abierta){
       $(this).attr("aria-expanded", "true");
-      $(this).find(".signo").text("-");
+      $(this).find(".signo").text("−");
       $(this).next().slideDown();
     }
   });
