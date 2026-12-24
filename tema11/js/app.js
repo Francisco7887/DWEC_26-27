@@ -3,7 +3,6 @@
 // En este archivo, nada de querySelector, addEventListener ni classList: todo con jQuery.
 // En los manejadores de jQuery, function y $(this); en los métodos de los arrays, flechas, como siempre.
 
-const { Children } = require("react");
 
 let avisos = [...AVISOS];   // una copia: los datos de partida no se tocan
 
