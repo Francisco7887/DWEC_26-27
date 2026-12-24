@@ -81,7 +81,7 @@ $(function () {
   // ----------------------------------------------------------
 
   $("#abrirNuevo").on("click", function (){
-    $("#abrirNuevo").slideToggle();
+    $("#panelNuevo").slideToggle();
   });
 
   $("#tituloAviso").on("input", function () {
@@ -126,6 +126,21 @@ $(function () {
   //   - todas las preguntas: aria-expanded "false" y su .signo con "+" (.find())
   //   - todas las respuestas: .slideUp()
   //   - si no estaba abierta: la suya, aria-expanded "true" y "−", y su respuesta con .next() y .slideDown()
+
+  $(".pregunta").on("click", function (){
+    const abierta = $(this).attr("aria-expanded") === "true";
+
+    $(".pregunta"),attr("aria-expanded", "false");
+    $(".pregunta").find(".signo").text("+");
+
+    $(".respuesta").slideUp();
+
+    if(!abierta){
+      $(this).attr("aria-expanded", "true");
+      $(this).find(".signo").text("-");
+      $(this).next().slideDown();
+    }
+  });
 
 
   // ----------------------------------------------------------
